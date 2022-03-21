@@ -12,20 +12,20 @@ The Govaluate is library is meant to cover all the normal C-like expressions so 
 
 ## Code Smells
 
-There were about 6 projects being considered for the milestone. These projects include GABS, Govaluate, Normalizr, TQDM, CLI, and more. `SonarQube`, `CodeQL Analysis` & `Gosec` (both found in Github actions) were used to analyse the code quality for all these projects. CodeQL Analysis & `Gosec` (used specifically for `Golang` to identify vulnerabilities and **code smells**) did not show any significant code smells. All the executions can be found as part of out Pull requests. After running SonarQube via a docker container and using [Sonar-Scanner](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/) to generate reports, we found that there were a few code smells of significance for all of these projects
+There were about 6 projects being considered for the milestone. These projects include GABS, Govaluate, Normalizr, TQDM, CLI, and more. `SonarQube`, `CodeQL Analysis` & `Gosec` (both found in Github actions) were used to analyse the code quality for all these projects. CodeQL Analysis & `Gosec` (used specifically for `Golang` to identify vulnerabilities and **code smells**) did not show any significant code smells. All the executions can be found as part of our Pull requests. After running SonarQube via a docker container and using [Sonar-Scanner](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/) to generate reports, we found that there were a few code smells of significance for all of these projects
 
 Ultimately, after assessing the issues, Govaluate was selected as the project of focus as this project had more variety when it came to the different code smells & each code smells was decently complicated to assess and resolve. There were a few types of code smells we identified including data clumps, excessive cognitive complexity, bloaters, object-orientation abusers, and more.
 
 ### Extremely long switch-cases
-One of the problems with switch case is that `Switch` statements are from imperative programming. Usually, this is sorted out using Polymorphism in Object-Oriented programming languages, however `Golang` is not an OO language where classes can be declared. No such thing exists in `Golang` except for struct types and interfaces much like the `C` language. Instead, this needs to be converted from the imperative style of dealing with multiple cases to a more declarative format. So that the style of open/closed principle is followed more closely. 
+One of the problems with the switch case is that `Switch` statements are from imperative programming. Usually, this is sorted out using Polymorphism in Object-Oriented programming languages, however, `Golang` is not an OO language where classes can be declared. No such thing exists in `Golang` except for struct types and interfaces much like the `C` language. Instead, this needs to be converted from the imperative style of dealing with multiple cases to a more declarative format. So that the style of open/closed principle is followed more closely. 
 
-Another issue when it comes to this particular code smell is the use of the `fallthrough` statement. This enforces strict order to where a developer must insert a new case for extending functionality. If the developer is not mindful about the insertion, he/she might introduce bugs without knowing. Switch-case is also not effective, once the system grows to support a large amount of cases.
+Another issue when it comes to this particular code smell is the use of the `fallthrough` statement. This enforces strict order to where a developer must insert a new case for extending functionality. If the developer is not mindful about the insertion, he/she might introduce bugs without knowing. Switch-case is also not effective, once the system grows to support a large number of cases.
 
 ### Extremely long & Complicated methods with clumps of data & local variables.
 long methods add confusion to the code and add complexity and are classified as **Bloaters**. The clumps of data (dangling variables) and other local variables that are not necessary also decrease code cleanliness and add confusion.
 
 ### Recursive calls within if-statements within Switch within Switch
-This kind of code smells introduce a lot of unnecessary cognitive complexity. Any new developer that has to maintain the code will have an extremely hard time to deal with this sort of spaghetti code. A cognitive complexity score can be assigned such that:
+This kind of code smells introduce a lot of unnecessary cognitive complexity. Any new developer that has to maintain the code will have an extremely hard time dealing with this sort of spaghetti code. A cognitive complexity score can be assigned such that:
 
 * Ignore structures that allow multiple statements to be readably shorthanded into one
 * Increment (add one) for each break in the linear flow of the code
@@ -38,7 +38,7 @@ Additionally, a complexity score is made up of four different types of increment
 
 ## Testing Code
 
-The tests were setup using travis previously. However, we did not have access to travis, so we setup tests using go actions that runs the pre-existing tests (written using Go testing framework) using the pre-existing test.sh script. These files and components changed are as follows:
+The tests were set up using Travis previously. However, we did not have access to Travis, so we set up tests using go actions that run the pre-existing tests (written using the Go testing framework) using the pre-existing test.sh script. These files and components changed are as follows:
 
 > Refactored findOperatorPrecedenceForSymbol() method in OperatorSymbol.go -> used by StagePlanner -> used by runEvaluationTests() in evaluation_test.go that is eventually run by Eval()
 
@@ -54,61 +54,74 @@ The test coverage for this project system is ~92%, so most of the code has been 
 
 ### Refactoring 1: OperatorSymbol.go using declarative format
 
-When switch statements have large sets of case clauses, it is usually an attempt to map two sets of data. A real map structure would be more readable and maintainable, and should be used instead (since there is no concept of classes in Golang). This allows the transition to a more declarative style in the imperative-declarative spectrum.
+When switch statements have large sets of case clauses, it is usually an attempt to map two sets of data. A real map structure would be more readable and maintainable and should be used instead (since there is no concept of classes in Golang). This allows the transition to a more declarative style in the imperative-declarative spectrum.
 
+![Fig1: Code Smells identified for govaluate using SonarQube in OperatorSymbol.go](https://github.com/RajathInuganti/govaluate/blob/master/screenshots/Switch-case.png)
 The map structure also solves the strict ordering problem that is mentioned above & is highly efficient with large sets of evaluation cases and branches. This will make the system more maintainable and extensible in the future. 
 
-IDE suggestion for refactoring this method were not provided. The problems were only indicated in SonarQube with no refactoring suggestions, so it took us quite a bit of research to find an elegant solution to this problem as we also had to understand what imperative and declarative actually meant
+IDE suggestions for refactoring this method was not provided. The problems were only indicated in SonarQube with no refactoring suggestions, so it took us quite a bit of research to find an elegant solution to this problem as we also had to understand what imperative and declarative actually meant
 
 The refactoring converts the switch-case allocations into a map and the method directly queries the map. The changes can be perused by going to the Pull requests tab, so screenshots for this is unnecessary. 
 
 All tests have passed after this change & the time complexity is decreased to O(1) due to the use of maps, and the style has been successfully transitioned towards declarative code.
 
-**- add link to the PR**
-**- add link to the unit tests**
+[Issue Link to Refactor the OperatorSymbol.go methods to follow a more declarative style](https://github.com/RajathInuganti/govaluate/issues/5)
 
-### Refactoring 2: Refactor Parsing.go to reduce logical and cyclomatic complexity, and data clumps
+[Testing for Refactored OperatorSymbol.go to follow a more declarative format](https://github.com/RajathInuganti/govaluate/runs/5596961896?check_suite_focus=true)
+
+### Refactoring 2: Refactor Parsing.go to reduce logical and cyclomatic complexity and data clumps
 
 During the SonarQube analysis, the following code smells were detached in `parsing.go`
-![Fig1: Code Smells identified for govaluate using SonarQube](https://github.com/RajathInuganti/govaluate/blob/master/screenshots/Cognitive-complexity%20%26%20data%20clumps.png)
+![Fig2: Code Smells identified for govaluate using SonarQube in parsing.go](https://github.com/RajathInuganti/govaluate/blob/master/screenshots/Cognitive-complexity%20%26%20data%20clumps.png)
 
 readToken is the method for parsing an arbitrary expression into its constituent tokens. Various checks are performed on the expression, all in a single method, resulting in an extremely long method, with many local variables & data clumps, and significant cognitive complexity levels (cyclomatic).
-Since this is an important part of the system-critical logic that extracts tokens for further evaluation, this method needs to be extremely maintainable and readable, with clean code and limited possibility of introducing new bugs into the system.
+Since this is an important part of the system-critical logic that extracts tokens for further evaluation, this method needs to be extremely maintainable and readable, with clean code and a limited possibility of introducing new bugs into the system.
 
-Several long checks that can be extracted have been extracted to a different method. These extracted methods have been further refactored to decrease logical complexity and limiting the number of ifs. Local variables and data clumps have also been removed and avoided as much as possible. There has been no change in efficiency, yet the code has become much more cleaner and easier to understand.
+Several long checks that can be extracted have been extracted to a different method. These extracted methods have been further refactored to decrease logical complexity and limit the number of ifs. Local variables and data clumps have also been removed and avoided as much as possible. There has been no change in efficiency, yet the code has become much cleaner and easier to understand.
 
 All unit tests have passed.
 
-**Link to PR**
-**Link to unit tests**
+[Issue Link to Refactor Parsing.go to reduce logical and cyclomatic complexity and data clumps](https://github.com/RajathInuganti/govaluate/issues/6)
 
-### Refactoring 3: Refactor EvaluableExpression_sql.go to remove the recursive calls in nested-if within switch within switch
+[Testing for Refactor Parsing.go to reduce logical and cyclomatic complexity and data clumps](https://github.com/RajathInuganti/govaluate/runs/5617656739?check_suite_focus=true)
 
-This method contains several nested-ifs and switches. As mentioned above using switch-cases and moreover, nested switch-cases that contain many cases inside is generally a bad practice. This has again has been refactored so that the logic uses Maps instead. Each switch that contains if logic code blocks have been extracted to methods as well. These methods make the recursive calls that are easy to decipher while tracing the flow of execution.
+### Refactoring 3: Refactor EvaluableExpression_sql.go to remove the recursive calls in nested-if within switch within the switch
+
+This method contains several nested ifs and switches. As mentioned above using switch-cases and moreover, nested switch-cases that contain many cases inside is generally a bad practice. This has again has been refactored so that the logic uses Maps instead. Each switch that contains `if` logic code blocks have been extracted to methods as well. These methods make the recursive calls that are easy to decipher while tracing the flow of execution.
 
 This change is rather complicated and was not suggested by the IDE. So, the solution for refactoring this particular change was created by our team itself.
 
 All units tests for this refactoring have passed as well.
 
-### Refactoring 4: Working on evaluate stage of evaluation stage.go to reduce bloaters
+[Issue Link to Refactor EvaluableExpression_sql.go to remove the recursive calls in nested-if within switch within the switch
+](https://github.com/RajathInuganti/govaluate/issues/105)
 
-This method contains a large switch statement in the function `isShortCircuitable()`. This switch statement is redundant as using `fall through`, all of the different cases are returning true via case `COALESCE`. If the symbol is not found in the list, the function returns false. To refactor this switch statement, a map `symbolMap` is used which maps all the valid cases to `true`. If the symbol from the expression is found in the map, the function will return `true`, otherwise it will return `false`, keeping the original functionality of the code. All tests have passed after this change as required.
+[Testing for Refactor EvaluableExpression_sql.go to remove the recursive calls in nested-if within switch within the switch
+](https://github.com/RajathInuganti/govaluate/runs/5621978684?check_suite_focus=true)
 
-### Refactoring 5: Working on evaluableexpression.go to reduce the cognitive complexity
+### Refactoring 4: Refactor the evaluationStage.go methods to follow a more declarative style
 
-This method has not been refactored completely yet, however a hypothesis has been made.
+This method contains a large switch statement in the function `isShortCircuitable()`. This switch statement is redundant as using `fall through`, all of the different cases are returning true via case `COALESCE`. If the symbol is not found in the list, the function returns false. To refactor this switch statement, a map `symbolMap` is used which maps all the valid cases to `true`. If the symbol from the expression is found in the map, the function will return `true`, otherwise, it will return `false`, keeping the original functionality of the code. All tests have passed after this change as required.
 
-## Team work log
+[Issue Link to Refactor the evaluationStage.go methods to follow a more declarative style](https://github.com/RajathInuganti/govaluate/issues/12)
+
+[Testing for Refactor the evaluationStage.go methods to follow a more declarative style](https://github.com/RajathInuganti/govaluate/runs/5620380382?check_suite_focus=true)
+
+### Refactoring 5: Working on `evaluableexpression.go` to reduce the cognitive complexity
+
+This method has not been refactored completely yet, however, a hypothesis has been made.
+
+## Teamwork log
 
 | Date      | Work Log |
 | :---        |    :----:   |
 | March 15, 2022      | Jay and Rajath initiated a conversation regarding the initial meetings     |
-| March 16, 2022   | Rajath set up a Meeting for Miletone 2: Rajath created an analysis setting up SonarQube and running it for all the shortlisted projects. The two initially decided on Normalizr, but soon moved to Govaluate based on ease of understanding      |
+| March 16, 2022   | Rajath set up a Meeting for Milestone 2: Rajath created an analysis setting up SonarQube and running it for all the shortlisted projects. The two initially decided on Normalizr, but soon moved to Govaluate based on ease of understanding      |
 | March 17, 2022   | Rajath and Jay worked on finding possibles files to refactor, Rajath made the first commit      |
 | March 19, 2022   | Rajath made 2 more refactoring commits to the project      |
 | March 19, 2022   | Jay made first drafts towards the refactoring and set up a meeting for the following day      |
 | March 20, 2022   | Jay and Rajath went over Jay's proposal, accepted one change and decided the other one would be invalid refactoring. Jay made commits to the refactoring and worked on the structure of the Wiki.      |
-| March 20, 2022   | Rajath refactored evaluableexpression_sql.go to use Maps instead of nested switch and if statements, along with loops.     |
+| March 20, 2022   | Rajath refactored evaluableexpression_sql.go to use Maps instead of a nested switch and if statements, along with loops. Jay finished the wiki.     |
 | March 20, 2022   | Two two reviewed and submitted the deliverable.    |
 
 ## References
