@@ -40,11 +40,11 @@ Additionally, a complexity score is made up of four different types of increment
 
 The tests were setup using travis previously. However, we did not have access to travis, so we setup tests using go actions that runs the pre-existing tests (written using Go testing framework) using the pre-existing test.sh script. These files and components changed are as follows:
 
-> Refactored findOperatorPrecedenceForSymbol() method in OperatorSymbol.go -> used by StagePlanner -> used by runEvaluationTests() in evaluation_test.go that is eventually run by Eval()
+> Refactored findOperatorPrecedenceForSymbol() method in OperatorSymbol.go -> called by StagePlanner -> tested by runEvaluationTests() in evaluation_test.go that is eventually run by Eval()
 
-> readToken() method in parsing.go used by parseTokens() in the same file -> used by NewEvaluableExpressionWithFunctions in EvaluableExpression used in Evaluation_test.go as well as parsing_test.go
+> readToken() method in parsing.go used by parseTokens() in the same file -> called by NewEvaluableExpressionWithFunctions in EvaluableExpression & tested by Evaluation_test.go as well as parsing_test.go
 
-> findNextSQLString() method in EvaluableExpression_sql.go used by ToSQLQuery() in the same file -> used by runQueryTests() in sql_test.go
+> findNextSQLString() method in EvaluableExpression_sql.go called by ToSQLQuery() in the same file -> tested by runQueryTests() in sql_test.go
 
 The test coverage for this project system is ~92%, so most of the code has been thoroughly tested. The test results can be accessed by going to the Pull requests tab and then to the closed-Pull requests section. The checks in this tab show all the tests pass for each refactoring.
 
