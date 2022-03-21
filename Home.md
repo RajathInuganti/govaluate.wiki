@@ -89,6 +89,8 @@ All unit tests have passed.
 
 This method contains several nested ifs and switches. As mentioned above using switch-cases and moreover, nested switch-cases that contain many cases inside is generally a bad practice. This has again has been refactored so that the logic uses Maps instead. Each switch that contains `if` logic code blocks have been extracted to methods as well. These methods make the recursive calls that are easy to decipher while tracing the flow of execution.
 
+![Fig3: Refactored EvaluableExpression_sql.go to use Maps](https://github.com/RajathInuganti/govaluate/blob/master/screenshots/nested-ifs:switches%20%2B%20recursive%20calls.png)
+
 This change is rather complicated and was not suggested by the IDE. So, the solution for refactoring this particular change was created by our team itself.
 
 All units tests for this refactoring have passed as well.
