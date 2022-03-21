@@ -111,7 +111,7 @@ This method contains a large switch statement in the function `isShortCircuitabl
 
 ### Refactoring 5: Working on `evaluableexpression.go` to reduce the cognitive complexity
 
-This method has not been refactored completely yet, however, a hypothesis has been made.
+This method has not been refactored completely yet, however, a hypothesis has been made. The function `NewEvaluableExpressionFromTokens` can be possibly extracted into a smaller function to reduce the repetitive error checking and return statements. Further, in `evaluateStage`, we see a classic switch statement which can be refactored to reduce OO abusers in the code. This particular function also features nested 'if` statements and 
 
 ## Teamwork log
 
