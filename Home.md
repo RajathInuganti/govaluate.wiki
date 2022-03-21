@@ -14,7 +14,7 @@ There were about 6 projects being considered for the milestone. These projects i
 
 Ultimately, after assessing the issues, Govaluate was selected as the project of focus as this project had more variety when it came to the different code smells & each code smells was decently complicated to assess and resolve. The types of code smells we identified are as follows:
 
-### Extremely long `switch-cases`
+### Extremely long switch-cases
 One of the problems with switch case is that `Switch` statements are from imperative programming. Usually, this is sorted out using Polymorphism in Object-Oriented programming languages, however `Golang` is not an OO language where classes can be declared. No such thing exists in `Golang` except for struct types and interfaces much like the `C` language. Instead, this needs to be converted from the imperative style of dealing with multiple cases to a more declarative format. So that the style of open/closed principle is followed more closely. 
 
 Another issue when it comes to this particular code smell is the use of the `fallthrough` statement. This enforces strict order to where a developer must insert a new case for extending functionality. If the developer is not mindful about the insertion, he/she might introduce bugs without knowing. Switch-case is also not effective, once the system grows to support a large amount of cases.
@@ -29,17 +29,22 @@ This kind of code smells introduce a lot of unnecessary cognitive complexity. An
 * Increment (add one) for each break in the linear flow of the code
 * Increment when flow-breaking structures are nested
 Additionally, a complexity score is made up of four different types of increments:
-> Nesting-assessed for nesting control flow structures inside each other
-> Structural-assessed on control flow structures that are subject to a nesting increment, and that increase the nesting count
-> Fundamental-assessed on statements not subject to a nesting increment
-> Hybrid-assessed on control flow structures that are not subject to a nesting increment, but which do increase the nesting count
-
-
-code smells and how they were identified
+1. Nesting-assessed for nesting control flow structures inside each other
+1. Structural-assessed on control flow structures that are subject to a nesting increment, and that increase the nesting count
+1. Fundamental-assessed on statements not subject to a nesting increment
+1. Hybrid-assessed on control flow structures that are not subject to a nesting increment, but which do increase the nesting count
 
 ## Testing Code
 
-test coverage impact
+The tests were setup using travis previously. However, we did not have access to travis, so we setup tests using go actions that runs the pre-existing tests (written using Go testing framework) using the pre-existing test.sh script. These files and components changed are as follows:
+
+> Refactored findOperatorPrecedenceForSymbol() method in OperatorSymbol.go -> used by StagePlanner -> used by runEvaluationTests() in evaluation_test.go that is eventually run by Eval()
+
+> readToken() method in parsing.go used by parseTokens() in the same file -> used by NewEvaluableExpressionWithFunctions in EvaluableExpression used in Evaluation_test.go as well as parsing_test.go
+
+> findNextSQLString() method in EvaluableExpression_sql.go used by ToSQLQuery() in the same file -> used by runQueryTests() in sql_test.go
+
+The test coverage for this project system is ~92%, so most of the code has been thoroughly tested. The test results can be accessed by going to the Pull requests tab and then to the closed-Pull requests section. The checks in this tab show all the tests pass for each refactoring.
 
 ## Refactoring
 
