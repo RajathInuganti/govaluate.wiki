@@ -66,3 +66,7 @@ describe
 | March 20, 2022   | Jay and Rajath went over Jay's proposal, accepted one change and decided the other one would be invalid refactoring. Jay made commits to the refactoring and worked on the structure of the Wiki.      |
 | March 20, 2022   | Rajath __.     |
 | March 20, 2022   | Two two reviewed and submitted the deliverable.    |
+
+## References
+
+1. https://github.com/Knetic/govaluate
