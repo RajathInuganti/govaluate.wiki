@@ -127,8 +127,8 @@ This method has not been refactored completely yet, however, a hypothesis has be
 | March 19, 2022   | Rajath made 2 more refactoring commits to the project      |
 | March 19, 2022   | Jay made first drafts towards the refactoring and set up a meeting for the following day      |
 | March 20, 2022   | Jay and Rajath went over Jay's proposal, accepted one change and decided the other one would be invalid refactoring. Jay made commits to the refactoring and worked on the structure of the Wiki.      |
-| March 20, 2022   | Rajath refactored evaluableexpression_sql.go to use Maps instead of a nested switch and if statements, along with loops. Jay finished the wiki.     |
-| March 20, 2022   | Two two reviewed and submitted the deliverable.    |
+| March 20, 2022   | Rajath refactored evaluableexpression_sql.go to use Maps instead of a nested switch and if statements, along with loops. Jay finished the wiki with links, last additions, and formatting.     |
+| March 20, 2022   | The two reviewed and submitted the deliverable.    |
 
 ## References
 
