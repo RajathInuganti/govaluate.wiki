@@ -2,95 +2,53 @@
 
 ## Introduction
 
+This project was found in Github Topics where several open source projects are hosted under various categories. There were about 6 projects being considered for the milestone. These projects include Govaluate, Normalizr, TQDM, CLI, and more. SonarQube was used to analyse the code quality for all these projects. Ultimately, after assessing the issues, govaluate was selected as the project of focus.
 
+### About Govaluate
 
-This project was found in Github Topics where several open source projects are hosted under various categories. This project was selected on the basis of a lot of potential and room for improvement regarding the functionality of the legacy system. The team believes that it can make a significant contribution on a student level while learning key concepts and applying the knowledge gained in the course. There were numerous issues raised as minor bugs, feature enhancements and feedback in general that were not addressed for a while. By undertaking this project, the team plans to add value to this system, by making it more usable, and more importantly, by addressing any pressing feedback against the system.
+Description
 
-## Migrating go-cache to CI
+## Code Smells
 
-In order to migrate the go-cache project to CI, there were a number of steps that were required:
+code smells and how they were identified
 
-1. Understand how the pre-existing tests were structured
-2. Add test workflow
-3. Add code smells and vulnerability scan workflow
-4. Set up branch protection
-5. Add an action to show an `approved` label whenever tests pass
+## Testing Code
 
-### Challenges during CI
+test coverage impact
 
-Not having a lot of experience with GO, the team knew this project could prove challenging. To mitigate the risk of not understanding the functionality, the team decided to read the documentation and learn the testing framework, data structures, etc. that might prove useful in the project.
+## Refactoring
 
-Being new territory, creating the build script required some trial and error for go-cache, especially without a main file.
+there were XX refactoring tasks:
 
-As explained below, the build for a go-package is not required, so some time was spent in trying to find how to build a standalone package until we figured out that binary-only-packages were not possible.
+### Refactoring 1:
 
-Further, while working with the testing framework, `*testing.T` object was studied. Learning commands to run tests at the same time and printing detailed test information were among other challenges faced during the milestone.
+describe
 
-Lastly, we also had to find a project where we would be able to make changes in the future and which also has room for more improvement with issues we can work on in the given time frame.
+### Refactoring 2:
 
-## CI workflows
+describe
 
-These are the workflows that use Github actions to enable CI before and after merging to main branch. We have setup only CVE scans and test runs as building a package into a binary is not required (and it is not how a package is used in Golang; refer to build section down below for more information). Instead, what should be the focus when it comes to a go package is thorough testing. Furthermore, when a package is used by a project developed by an engineer/organization, security vulnerabilities that are potentially introduced through external software vendor/supply chain are a concern. For this reason, we have set up a seperate workflow as indicated in the upcoming section.
+### Refactoring 3:
 
-### GO Vulnerability and code smells scanning
+describe
 
-Gosec, an open source code vulnerability static code analyzer is used for this project. Gosec is used by importing the action that can be utilized by a workflow from the already available pre-made actions on Github. The scan is performed on Go's so-called abstract syntax tree (AST). Gosec checks for common flaws that may be part of the selected project.
+### Refactoring 4:
 
-This workflow has been configured such that it runs on a pull request &  after merging to main. It runs on ubuntu-latest and uses `actions/checkout@v2` is used to ensure our virtual machine has a copy of our codebase which will be used to run tests against. and the aforementioned gosec action.
+describe
 
-### GO Testing using `go test` framework
+### Refactoring 5:
 
-The go test framework uses the inbuilt go test `*testing.T` object to run tests against go code.
-
-The test will be run using go-versions 1.15, 1.16 and 1.17 on this package to test compatibility of other projects that run on different go-versions. This is achieved through a matrix build. The correect node version is configured using `actions/setup-go@v2`.
-
-The workflow is configured to run multiple tests at once using regex: `go test -timeout 30s -run $ -v cache`. The "$" character will match & run all tests that begin with `Test*`.
-
-There is not much use to running these tests on different operating systems (as part of a matrix build) as Go directly compiles to machine binary that can run on any platform.
-
-### Build
-
-The build for a Go package is not required as the package itself is imported. It was possible to use Go binaries as dependancies in Go 1.12 or earlier instead of including the source code from which the binary is generated by specifying the constraint: '//go:binary-only-package' as a comment. `go build` and other commands no longer support binary-only-packages. More info can be found at: [Binary-only-packages](https://pkg.go.dev/go/build#hdr-Binary_Only_Packages).
-
-### Branch protection rules
-
-Branch protection rules have been enabled on the main branch. Merging now needs at least 1 approval and checks (testing on different go-versions) are made compulsory and are `required`. The security check, however, remains optional.
-
-## CI Change Scenario
-
-This is an example that triggers all the checks (the Golang test builds, code smells and vulnerability scanning & the approved label creation). Screenshots have also been provided for this:
-
-When a PR is made `Actions` are triggered -> Triggered `Actions` are displayed in `checks` section in a PR (test runs on PR) -> Code smells and vulnerability scanning (`gosec`) and `Go test` builds part of those builds -> `checks` finish and display status -> `APPROVED` label generated by another github action.
-
-All of these can be verified by perusing all the sections of our repo as it is public.
-
-* [Actions list](https://github.com/RajathInuganti/go-cache/blob/main/screenshots/action_list.jpeg)
-* [Test runs on PR](https://github.com/RajathInuganti/go-cache/blob/main/screenshots/Test_runs_on_PR.jpeg)
-* [Code smells and Vulnerability scanning run](https://github.com/RajathInuganti/go-cache/blob/main/screenshots/code_smells_run.jpeg)
-* [Go test builds](https://github.com/RajathInuganti/go-cache/blob/main/screenshots/go_test_run.jpeg)
-* [Protected branch](https://github.com/RajathInuganti/go-cache/blob/main/screenshots/protected_branch.jpeg)
-* [Branch protections](https://github.com/RajathInuganti/go-cache/blob/main/screenshots/branch_protections.jpeg)
+describe
 
 ## Team work log
 
 | Date      | Work Log |
 | :---        |    :----:   |
-| January 26, 2022      | Jay and Rajath initiated a conversation regarding the initial meetings for the group of three (including Isaac)      |
-| February 01, 2022   | Rajath set up Meeting 1 for Miletone 1: attended by Isaac, Jay and Rajath. Jay listed the objectives and created preliminary deadlines, edited by Isaac.      |
-| February 05, 2022   | Isaac created a shared Google docs spreadsheet to brainstorm project ideas.      |
-| February 09, 2022   | Rajath set up Meeting 2 for Miletone 1: attended by Jay and Rajath. The members decided on go-cache as a preliminary project, to be reviewed by the instructor; and decided to review the documentation better to understand the project.      |
-| February 19, 2022   | Jay and Rajath conducted a meeting to work on the next steps. Rajath set up the github repository, whereas Jay created the Kanban style project board, added issues and other tasks to the board, and started the Repo Wiki for the Milestones.      |
-| February 22, 2022   | Rajath set up Meeting for Miletone 1: attended by Jay and Rajath. The members discussed the build scripts and workflows created by Rajath, reviewed by Jay. Jay enhanced the Wiki report and both the team members agreed on the challenges and steps taken to mitigate them that needed to be documented for the wiki.      |
-| February 23, 2022   | Rajath contributed to the wiki regarding the CI workflows. Jay further added content and went into detailed explanation of the workflow setup, Wiki formatting, and adding future Milestone preparation with Wiki pages.     |
-| February 24, 2022   | Jay added CI workflow section to the wiki with screenshots. Rajath reviewed the wiki. Jay submitted the assignment.    |
-
-## Appendix
-
-### Memcached
-
-Memcached is a high performance multithreaded event-based key/value cache store intended to be used in a distributed system.
-
-## References
-
-1. <https://github.com/patrickmn/go-cache>
-2. <https://github.com/memcached/memcached>
+| March 15, 2022      | Jay and Rajath initiated a conversation regarding the initial meetins for the group of three (including Isaac)      |
+| March 16, 2022   | Rajath set up a Meeting for Miletone 2: Rajath created an analysis setting up SonarQube and running it for all the shortlisted projects. The two initially decided on Normalizr, but soon moved to Govaluate based on ease of understanding      |
+| March 17, 2022   | Rajath and Jay worked on finding possibles files to refactor, Rajath made the first commit      |
+| March 19, 2022   | Rajath made 2 more refactoring commits to the project      |
+| March 19, 2022   | Jay made first drafts towards the refactoring and set up a meeting for the following day      |
+| March 20, 2022   | Jay and Rajath went over Jay's proposal, accepted one change and decided the other one would be invalid refactoring. Jay made commits to the refactoring and worked on the structure of the Wiki.      |
+| March 20, 2022   | Rajath __.     |
+| March 20, 2022   | Two two reviewed and submitted the deliverable.    |
