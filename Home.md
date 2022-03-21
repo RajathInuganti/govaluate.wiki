@@ -20,23 +20,37 @@ test coverage impact
 
 there were XX refactoring tasks:
 
-### Refactoring 1:
+### Refactoring 1: OperatorSymbol.go using declarative format
+
+using a map instead of a big switch statement for precedence and operator symbol
+takes down complexity significantly
+no functional changes
+ all tests passed
+- add link to the PR
+
+describe the planned refactoring
+describe which steps where performed
+how (e.g., using the IDE)
+
+Use screen shots where appropriate
+
+describe an assessment of the merit of the result
+
+Demonstrate that the refactoring has not broken the software (run the unit tests)
+
+### Refactoring 2: Refactor StagePlanner to eliminate cognitive complexity and bloaters
 
 describe
 
-### Refactoring 2:
+### Refactoring 3: Refactor Parsing.go to reduce logical and cyclomatic complexity, and data clumps
 
 describe
 
-### Refactoring 3:
+### Refactoring 4: Refactor evaluationstage.go to follow a declarative approach
 
 describe
 
-### Refactoring 4:
-
-describe
-
-### Refactoring 5:
+### Refactoring 5: Working on evaluate stage of evaluation stage.go to reduce bloaters
 
 describe
 
