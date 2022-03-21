@@ -1,5 +1,7 @@
 # Govaluate
 
+_**NOTE: Please consider that our team has only 2 members in our group**_
+
 ## Introduction
 
 This project was found in Github Topics where several open source projects are hosted under various categories. 
