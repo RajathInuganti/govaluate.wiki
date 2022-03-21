@@ -50,39 +50,30 @@ The test coverage for this project system is ~92%, so most of the code has been 
 
 ## Refactoring
 
-there were XX refactoring tasks:
-
 ### Refactoring 1: OperatorSymbol.go using declarative format
 
-using a map instead of a big switch statement for precedence and operator symbol
-takes down complexity significantly
-no functional changes
- all tests passed
-- add link to the PR
+When switch statements have large sets of case clauses, it is usually an attempt to map two sets of data. A real map structure would be more readable and maintainable, and should be used instead. This allows the transition to a more declarative style in the imperative-declarative spectrum.
 
-describe the planned refactoring
-describe which steps where performed
-how (e.g., using the IDE)
+The map structure also solves the strict ordering problem that is mentioned above & is highly efficient with large sets of evaluation cases and branches. This will make the system more maintainable and extensible in the future. 
 
-Use screen shots where appropriate
+IDE suggestion for refactoring this method were not provided. The problems were only indicated in SonarQube with no refactoring suggestions, so it took us quite a bit of research to find an elegant solution to this problem as we also had to understand what imperative and declarative actually meant
 
-describe an assessment of the merit of the result
+The refactoring converts the switch-case allocations into a map and the method directly queries the map. The changes can be perused by going to the Pull requests tab, so screenshots for this is unnecessary. 
 
-Demonstrate that the refactoring has not broken the software (run the unit tests)
+All tests have passed after this change & the time complexity is decreased to O(1) due to the use of maps, and the style has been successfully transitioned towards declarative code.
 
-### Refactoring 2: Refactor StagePlanner to eliminate cognitive complexity and bloaters
+**- add link to the PR**
+**- add link to the unit tests**
 
-describe
+### Refactoring 2: Refactor Parsing.go to reduce logical and cyclomatic complexity, and data clumps
 
-### Refactoring 3: Refactor Parsing.go to reduce logical and cyclomatic complexity, and data clumps
+
+
+### Refactoring 3: Refactor evaluationstage.go to follow a declarative approach
 
 describe
 
-### Refactoring 4: Refactor evaluationstage.go to follow a declarative approach
-
-describe
-
-### Refactoring 5: Working on evaluate stage of evaluation stage.go to reduce bloaters
+### Refactoring 4: Working on evaluate stage of evaluation stage.go to reduce bloaters
 
 describe
 
