@@ -52,7 +52,7 @@ The test coverage for this project system is ~92%, so most of the code has been 
 
 ### Refactoring 1: OperatorSymbol.go using declarative format
 
-When switch statements have large sets of case clauses, it is usually an attempt to map two sets of data. A real map structure would be more readable and maintainable, and should be used instead. This allows the transition to a more declarative style in the imperative-declarative spectrum.
+When switch statements have large sets of case clauses, it is usually an attempt to map two sets of data. A real map structure would be more readable and maintainable, and should be used instead (since there is no concept of classes in Golang). This allows the transition to a more declarative style in the imperative-declarative spectrum.
 
 The map structure also solves the strict ordering problem that is mentioned above & is highly efficient with large sets of evaluation cases and branches. This will make the system more maintainable and extensible in the future. 
 
@@ -67,9 +67,23 @@ All tests have passed after this change & the time complexity is decreased to O(
 
 ### Refactoring 2: Refactor Parsing.go to reduce logical and cyclomatic complexity, and data clumps
 
+readToken is the method for parsing an arbitrary expression into its constituent tokens. Various checks are performed on the expression, all in a single method, resulting in an extremely long method, with many local variables & data clumps, and significant cognitive complexity levels (cyclomatic).
+Since this is an important part of the system-critical logic that extracts tokens for further evaluation, this method needs to be extremely maintainable and readable, with clean code and limited possibility of introducing new bugs into the system.
 
+Several long checks that can be extracted have been extracted to a different method. These extracted methods have been further refactored to decrease logical complexity and limiting the number of ifs. Local variables and data clumps have also been removed and avoided as much as possible. There has been no change in efficiency, yet the code has become much more cleaner and easier to understand.
 
-### Refactoring 3: Refactor evaluationstage.go to follow a declarative approach
+All unit tests have passed.
+
+**Link to PR**
+**Link to unit tests**
+
+### Refactoring 3: Refactor EvaluableExpression_sql.go to remove the recursive calls in nested-if within switch within switch
+
+This method contains several nested-ifs and switches. As mentioned above using switch-cases and moreover, nested switch-cases that contain many cases inside is generally a bad practice. This has again has been refactored so that the logic uses Maps instead. Each switch that contains if logic code blocks have been extracted to methods as well. These methods make the recursive calls that are easy to decipher while tracing the flow of execution.
+
+This change is rather complicated and was not suggested by the IDE. So, the solution for refactoring this particular change was created by our team itself.
+
+All units tests for this refactoring have passed as well.
 
 describe
 
