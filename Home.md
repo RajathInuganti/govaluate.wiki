@@ -46,6 +46,8 @@ The tests were set up using Travis previously. However, we did not have access t
 
 > findNextSQLString() method in EvaluableExpression_sql.go called by ToSQLQuery() in the same file -> tested by runQueryTests() in sql_test.go
 
+> created symbolMap used by isShortCircuitable() in `evaluationStage.go` used by EvaluableExpression.go tested by evaluation_test.go, failure_test.go and parsing_test.go
+
 The test coverage for this project system is ~92%, so most of the code has been thoroughly tested. The test results can be accessed by going to the Pull requests tab and then to the closed-Pull requests section. The checks in this tab show all the tests pass for each refactoring.
 
 **NOTE**: _if you are unsure if something passes or fails, try breaking something that has been refactored and then pushing the changes. The tests will run automatically and fail_
@@ -103,15 +105,17 @@ All units tests for this refactoring have passed as well.
 
 ### Refactoring 4: Refactor the evaluationStage.go methods to follow a more declarative style
 
-This method contains a large switch statement in the function `isShortCircuitable()`. This switch statement is redundant as using `fall through`, all of the different cases are returning true via case `COALESCE`. If the symbol is not found in the list, the function returns false. To refactor this switch statement, a map `symbolMap` is used which maps all the valid cases to `true`. If the symbol from the expression is found in the map, the function will return `true`, otherwise, it will return `false`, keeping the original functionality of the code. All tests have passed after this change as required.
+This method contains a large switch statement in the function `isShortCircuitable()`. This switch statement is redundant as using `fall through`, all of the different cases are returning true via case `COALESCE`. If the symbol is not found in the list, the function returns false. To refactor this switch statement, a map `symbolMap` is used which maps all the valid cases to `true`. If the symbol from the expression is found in the map, the function will return `true`, otherwise, it will return `false`, keeping the original functionality of the code. 
 
 [Issue Link to Refactor the evaluationStage.go methods to follow a more declarative style](https://github.com/RajathInuganti/govaluate/issues/12)
 
 [Testing for Refactor the evaluationStage.go methods to follow a more declarative style](https://github.com/RajathInuganti/govaluate/runs/5620380382?check_suite_focus=true)
 
+All tests have passed after this change as required.
+
 ### Refactoring 5: Working on `evaluableexpression.go` to reduce the cognitive complexity
 
-This method has not been refactored completely yet, however, a hypothesis has been made. The function `NewEvaluableExpressionFromTokens` can be possibly extracted into a smaller function to reduce the repetitive error checking and return statements. Further, in `evaluateStage`, we see a classic switch statement which can be refactored to reduce OO abusers in the code. This particular function also features nested 'if` statements and 
+This method has not been refactored completely yet, however, a hypothesis has been made. The function `NewEvaluableExpressionFromTokens` can be possibly extracted into a smaller function to reduce the repetitive error checking and return statements. Further, in `evaluateStage`, we see a classic switch statement which can be refactored to reduce OO abusers in the code. This particular function also features nested 'if` statements that be extracted into functions for specific checks including `typeCheck`, `shortCircuitCheck`, etc.
 
 ## Teamwork log
 
