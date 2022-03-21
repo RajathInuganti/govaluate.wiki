@@ -85,11 +85,9 @@ This change is rather complicated and was not suggested by the IDE. So, the solu
 
 All units tests for this refactoring have passed as well.
 
-describe
-
 ### Refactoring 4: Working on evaluate stage of evaluation stage.go to reduce bloaters
 
-describe
+This method contains a large switch statement in the function `isShortCircuitable()`. This switch statement is redundant as using `fall through`, all of the different cases are returning true via case `COALESCE`. If the symbol is not found in the list, the function returns false. To refactor this switch statement, a map `symbolMap` is used which maps all the valid cases to `true`. If the symbol from the expression is found in the map, the function will return `true`, otherwise it will return `false`, keeping the original functionality of the code.
 
 ## Team work log
 
