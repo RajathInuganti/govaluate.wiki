@@ -1,6 +1,6 @@
 # Govaluate
 
-_**NOTE: Please consider that our team has only 2 members in our group**_
+_**NOTE: Please consider that our group consists of only 2 members**_
 
 ## Introduction
 
