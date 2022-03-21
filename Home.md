@@ -2,13 +2,15 @@
 
 ## Introduction
 
-This project was found in Github Topics where several open source projects are hosted under various categories. There were about 6 projects being considered for the milestone. These projects include GABS, Govaluate, Normalizr, TQDM, CLI, and more. SonarQube was used to analyse the code quality for all these projects. Ultimately, after assessing the issues, govaluate was selected as the project of focus.
+This project was found in Github Topics where several open source projects are hosted under various categories. 
 
 ### About Govaluate
 
-Description
+The Govaluate is library is meant to cover all the normal C-like expressions so that a user does not have to reinvent a personalized evaluation language that fits individual needs alone, which is hard to modify.
 
 ## Code Smells
+
+There were about 6 projects being considered for the milestone. These projects include GABS, Govaluate, Normalizr, TQDM, CLI, and more. SonarQube was used to analyse the code quality for all these projects. Ultimately, after assessing the issues, govaluate was selected as the project of focus.
 
 code smells and how they were identified
 
@@ -64,9 +66,11 @@ describe
 | March 19, 2022   | Rajath made 2 more refactoring commits to the project      |
 | March 19, 2022   | Jay made first drafts towards the refactoring and set up a meeting for the following day      |
 | March 20, 2022   | Jay and Rajath went over Jay's proposal, accepted one change and decided the other one would be invalid refactoring. Jay made commits to the refactoring and worked on the structure of the Wiki.      |
-| March 20, 2022   | Rajath __.     |
+| March 20, 2022   | Rajath refactored evaluableexpression_sql.go to use Maps instead of nested switch and if statements, along with loops.     |
 | March 20, 2022   | Two two reviewed and submitted the deliverable.    |
 
 ## References
 
 1. https://github.com/Knetic/govaluate
+2. https://gobyexample.com/
+3. https://go.dev/play/
