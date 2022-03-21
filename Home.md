@@ -14,7 +14,7 @@ The Govaluate is library is meant to cover all the normal C-like expressions so 
 
 There were about 6 projects being considered for the milestone. These projects include GABS, Govaluate, Normalizr, TQDM, CLI, and more. `SonarQube`, `CodeQL Analysis` & `Gosec` (both found in Github actions) were used to analyse the code quality for all these projects. CodeQL Analysis & `Gosec` (used specifically for `Golang` to identify vulnerabilities and **code smells**) did not show any significant code smells. All the executions can be found as part of out Pull requests. After running SonarQube via a docker container and using [Sonar-Scanner](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/) to generate reports, we found that there were a few code smells of significance for all of these projects
 
-Ultimately, after assessing the issues, Govaluate was selected as the project of focus as this project had more variety when it came to the different code smells & each code smells was decently complicated to assess and resolve. The types of code smells we identified are as follows:
+Ultimately, after assessing the issues, Govaluate was selected as the project of focus as this project had more variety when it came to the different code smells & each code smells was decently complicated to assess and resolve. There were a few types of code smells we identified including data clumps, excessive cognitive complexity, bloaters, object-orientation abusers, and more.
 
 ### Extremely long switch-cases
 One of the problems with switch case is that `Switch` statements are from imperative programming. Usually, this is sorted out using Polymorphism in Object-Oriented programming languages, however `Golang` is not an OO language where classes can be declared. No such thing exists in `Golang` except for struct types and interfaces much like the `C` language. Instead, this needs to be converted from the imperative style of dealing with multiple cases to a more declarative format. So that the style of open/closed principle is followed more closely. 
@@ -40,11 +40,11 @@ Additionally, a complexity score is made up of four different types of increment
 
 The tests were setup using travis previously. However, we did not have access to travis, so we setup tests using go actions that runs the pre-existing tests (written using Go testing framework) using the pre-existing test.sh script. These files and components changed are as follows:
 
-> Refactored findOperatorPrecedenceForSymbol() method in OperatorSymbol.go -> called by StagePlanner -> tested by runEvaluationTests() in evaluation_test.go that is eventually run by Eval()
+> Refactored findOperatorPrecedenceForSymbol() method in OperatorSymbol.go -> used by StagePlanner -> used by runEvaluationTests() in evaluation_test.go that is eventually run by Eval()
 
-> readToken() method in parsing.go used by parseTokens() in the same file -> called by NewEvaluableExpressionWithFunctions in EvaluableExpression & tested by Evaluation_test.go as well as parsing_test.go
+> readToken() method in parsing.go used by parseTokens() in the same file -> used by NewEvaluableExpressionWithFunctions in EvaluableExpression used in Evaluation_test.go as well as parsing_test.go
 
-> findNextSQLString() method in EvaluableExpression_sql.go called by ToSQLQuery() in the same file -> tested by runQueryTests() in sql_test.go
+> findNextSQLString() method in EvaluableExpression_sql.go used by ToSQLQuery() in the same file -> used by runQueryTests() in sql_test.go
 
 The test coverage for this project system is ~92%, so most of the code has been thoroughly tested. The test results can be accessed by going to the Pull requests tab and then to the closed-Pull requests section. The checks in this tab show all the tests pass for each refactoring.
 
@@ -69,6 +69,9 @@ All tests have passed after this change & the time complexity is decreased to O(
 
 ### Refactoring 2: Refactor Parsing.go to reduce logical and cyclomatic complexity, and data clumps
 
+During the SonarQube analysis, the following code smells were detached in `parsing.go`
+![Fig1: Code Smells identified for govaluate using SonarQube](https://github.com/RajathInuganti/govaluate/blob/master/screenshots/Cognitive-complexity%20%26%20data%20clumps.png)
+
 readToken is the method for parsing an arbitrary expression into its constituent tokens. Various checks are performed on the expression, all in a single method, resulting in an extremely long method, with many local variables & data clumps, and significant cognitive complexity levels (cyclomatic).
 Since this is an important part of the system-critical logic that extracts tokens for further evaluation, this method needs to be extremely maintainable and readable, with clean code and limited possibility of introducing new bugs into the system.
 
@@ -89,7 +92,11 @@ All units tests for this refactoring have passed as well.
 
 ### Refactoring 4: Working on evaluate stage of evaluation stage.go to reduce bloaters
 
-This method contains a large switch statement in the function `isShortCircuitable()`. This switch statement is redundant as using `fall through`, all of the different cases are returning true via case `COALESCE`. If the symbol is not found in the list, the function returns false. To refactor this switch statement, a map `symbolMap` is used which maps all the valid cases to `true`. If the symbol from the expression is found in the map, the function will return `true`, otherwise it will return `false`, keeping the original functionality of the code.
+This method contains a large switch statement in the function `isShortCircuitable()`. This switch statement is redundant as using `fall through`, all of the different cases are returning true via case `COALESCE`. If the symbol is not found in the list, the function returns false. To refactor this switch statement, a map `symbolMap` is used which maps all the valid cases to `true`. If the symbol from the expression is found in the map, the function will return `true`, otherwise it will return `false`, keeping the original functionality of the code. All tests have passed after this change as required.
+
+### Refactoring 5: Working on evaluableexpression.go to reduce the cognitive complexity
+
+This method has not been refactored completely yet, however a hypothesis has been made.
 
 ## Team work log
 
