@@ -46,6 +46,8 @@ The tests were setup using travis previously. However, we did not have access to
 
 The test coverage for this project system is ~92%, so most of the code has been thoroughly tested. The test results can be accessed by going to the Pull requests tab and then to the closed-Pull requests section. The checks in this tab show all the tests pass for each refactoring.
 
+**NOTE**: _if you are unsure if something passes or fails, try breaking something that has been refactored and then pushing the changes. The tests will run automatically and fail _
+
 ## Refactoring
 
 there were XX refactoring tasks:
