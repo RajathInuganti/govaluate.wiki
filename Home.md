@@ -10,11 +10,29 @@ The Govaluate is library is meant to cover all the normal C-like expressions so 
 
 ## Code Smells
 
-There were about 6 projects being considered for the milestone. These projects include GABS, Govaluate, Normalizr, TQDM, CLI, and more. SonarQube, CodeQL Analysis & Gosec (both found in Github actions) were used to analyse the code quality for all these projects. CodeQL Analysis & Gosec (used specifically for Golang to identify vulnerabilities and **code smells**) did not show any significant code smells. All the executions can be found as part of out Pull requests. After running SonarQube via a docker container and using [Sonar-Scanner](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/) to generate reports, we found that there were a few code smells of significance for all of these projects
+There were about 6 projects being considered for the milestone. These projects include GABS, Govaluate, Normalizr, TQDM, CLI, and more. `SonarQube`, `CodeQL Analysis` & `Gosec` (both found in Github actions) were used to analyse the code quality for all these projects. CodeQL Analysis & `Gosec` (used specifically for `Golang` to identify vulnerabilities and **code smells**) did not show any significant code smells. All the executions can be found as part of out Pull requests. After running SonarQube via a docker container and using [Sonar-Scanner](https://docs.sonarqube.org/latest/analysis/scan/sonarscanner/) to generate reports, we found that there were a few code smells of significance for all of these projects
 
-Ultimately, after assessing the issues, Govaluate was selected as the project of focus as this project had more variety when it came to the different code smells & each code smells was decently complicated to assess and resolve. The code smells we identified are as follows:
+Ultimately, after assessing the issues, Govaluate was selected as the project of focus as this project had more variety when it came to the different code smells & each code smells was decently complicated to assess and resolve. The types of code smells we identified are as follows:
 
-Extremely long switch cases
+### Extremely long `switch-cases`
+One of the problems with switch case is that `Switch` statements are from imperative programming. Usually, this is sorted out using Polymorphism in Object-Oriented programming languages, however `Golang` is not an OO language where classes can be declared. No such thing exists in `Golang` except for struct types and interfaces much like the `C` language. Instead, this needs to be converted from the imperative style of dealing with multiple cases to a more declarative format. So that the style of open/closed principle is followed more closely. 
+
+Another issue when it comes to this particular code smell is the use of the `fallthrough` statement. This enforces strict order to where a developer must insert a new case for extending functionality. If the developer is not mindful about the insertion, he/she might introduce bugs without knowing. Switch-case is also not effective, once the system grows to support a large amount of cases.
+
+### Extremely long & Complicated methods with clumps of data & local variables.
+long methods add confusion to the code and add complexity and are classified as **Bloaters**. The clumps of data (dangling variables) and other local variables that are not necessary also decrease code cleanliness and add confusion.
+
+### Recursive calls within if-statements within Switch within Switch
+This kind of code smells introduce a lot of unnecessary cognitive complexity. Any new developer that has to maintain the code will have an extremely hard time to deal with this sort of spaghetti code. A cognitive complexity score can be assigned such that:
+
+* Ignore structures that allow multiple statements to be readably shorthanded into one
+* Increment (add one) for each break in the linear flow of the code
+* Increment when flow-breaking structures are nested
+Additionally, a complexity score is made up of four different types of increments:
+> Nesting-assessed for nesting control flow structures inside each other
+> Structural-assessed on control flow structures that are subject to a nesting increment, and that increase the nesting count
+> Fundamental-assessed on statements not subject to a nesting increment
+> Hybrid-assessed on control flow structures that are not subject to a nesting increment, but which do increase the nesting count
 
 
 code smells and how they were identified
