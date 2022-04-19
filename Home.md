@@ -28,6 +28,41 @@ The test case is added to test the specific case, which can be found [here](http
 			Expected: true,
 		},
 ```
+### Feature implemented by Rajath Inuganti: Marshal/Unmarshal tokens generated from expression
+
+Parsing expressions to create tokens while also making sure that the tokens generated are syntactically valid is a computationally heavy task. As indicated in the above referenced [issue](https://github.com/RajathInuganti/govaluate/issues/14), the benchmark calculations indicate a heavy workload in this regard when compared to marshaling and unmarshaling of a `struct` to a `bytes array` (or stream of bytes). This issue becomes even more profound, when working with a system that has to generate large amounts of test cases for the data flowing through it or a system that has to solve several mathematical checks or equations based on the changing flow of logic. We want to reuse tokens parsed by expressions or sub-expressions in order to ensure efficiency.
+
+For this reason, the implementation of a marshaling/unmarshaling functions that convert a `struct` (that contains the expression string and its respective tokens) into bytes (that can be stored in any database), and back are imperative. These bytes can be retrieved from a database or a hard drive and converted back into tokens (unmarshaled). When the same expression/sub-expression is encountered again, these pre-generated tokens associated with the respective expressions, can be utilized. In this way, unnecessary computation-heavy parsing can be avoided.
+
+#### Challanges
+
+Unfortunately, marshaling `structs` that contain pointers to other structs in memory is difficult and complicated. A fundamental restructuring of the system is required in order to make this possible. Furthermore, marshaling a `function` is impossible in Golang. The `EvaluableExpression` struct looks like the following:
+
+```go
+	type EvaluableExpression struct {
+
+	/*
+		Represents the query format used to output dates. Typically only used when creating SQL or Mongo queries from an expression.
+		Defaults to the complete ISO8601 format, including nanoseconds.
+	*/
+	QueryDateFormat string
+
+	/*
+		Whether or not to safely check types when evaluating.
+		If true, this library will return error messages when invalid types are used.
+		If false, the library will panic when operators encounter types they can't use.
+
+		This is exclusively for users who need to squeeze every ounce of speed out of the library as they can,
+		and you should only set this to false if you know exactly what you're doing.
+	*/
+	ChecksTypes bool
+
+	tokens           []ExpressionToken
+	evaluationStages *evaluationStage
+	functions        []string
+	inputExpression  string
+        }
+```
 
 ## Teamwork log
 
