@@ -63,10 +63,14 @@ Unfortunately, marshaling `structs` that contain pointers to other structs in me
 	inputExpression  string
     }
 ```
+#####Challenge 1#####
+
 The `tokens` field above is of type ```[]ExpressionToken```. Each token of type `ExpressionToken` contain a `TokenKind` field and a respective value (which is an `interface{}` that can essentially accept and store any value. The `tokens` field is the result of **parsing and checking the correctness of the expression** (which is the main point of discussion). The `*evaluationStage` field is the root node of the evaluation stage `tree`, which is generated from `[]ExpressionToken` array. This is the first challenge mentioned above. This is due to the fact that `*evaluationStage` is a pointer to the `rootnode` (`struct`) of the decision tree that contains the evaluation stages and not the actual tree (that contains information (object) about each struct, i.e the entire tree structure). Upon marshaling this struct, only pointers to invalid locations are stored. In order to store the entire tree in a way that it is still usable after unmarshaling and is efficient at the same time would require restructuring the entire stage planning and evaluation system. This lack of efficiency would make the whole point of marshalling 
 and unmarshaling useless (as this is done for efficiency purposes as well).
 
-The second challenge is that there is no way to reliably convert a function to bytes.
+#####Challenge 2#####
+
+The second challenge is that there is no way to reliably convert a function to bytes. The functions that can be stored stored in a variable cannot be marshaled into bytes that can be stored in a hard drive. Currently every kind (`TokenKind`) of `ExpressionToken` has its own `interface{}` value associated with it. This value is a variable that can store `strings, ints, floats, boolean, functions` etc. Unlike `_Javascript_`
 
 
 ## Teamwork log
