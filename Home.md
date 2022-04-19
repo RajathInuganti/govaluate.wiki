@@ -89,7 +89,7 @@ In order to address Challenge 2, the `functions []string` data structure has bee
 
 Overall, implementing this feature required understanding complicated parsing logic and making design choices in such a way that does not cause the system to break.
 
-####Tests####
+#### Tests
 
 New [tests](https://github.com/RajathInuganti/govaluate/pull/17/files#diff-2e54cf69bbb4652a37a314289cb24bd2e3ac14f56ef2d1f11a887e52f2033d68R1440) have been introduced and are passing as well. The original tokens and their kinds, with their respective values are compared to the unmarshaled tokens to check for similarity. All tests pass.
 
