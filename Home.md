@@ -96,7 +96,6 @@ New [tests](https://github.com/RajathInuganti/govaluate/pull/17/files#diff-2e54c
 ![Fig1: Passing Tests](https://github.com/RajathInuganti/govaluate/blob/master/screenshots/tests.png)
 
 [Link to PR](https://github.com/RajathInuganti/govaluate/pull/17)
-[Link to Tests](https://github.com/RajathInuganti/govaluate/runs/6071789400?check_suite_focus=true)
 
 ## Teamwork log
 
