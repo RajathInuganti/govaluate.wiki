@@ -18,8 +18,10 @@ Using the current open issues from the [project](https://github.com/Knetic/goval
 
 The only operator with a text name, this operator checks the right-hand side array to see if it contains a value that is equal to the left-side value. Equality is determined by the use of the `==` operator, and this library doesn't check types between the values. Any two values, when cast to `interface{}`, and can still be checked for equality with `==` will act as expected. The following are the requirements for the usage of this operator:
 
-Left side: Any type.
+Left side: Any type
+
 Right side: array
+
 Returns: bool
 
 Currently, govaluate does not support evaluation for sentences like `1 in (1)` and gives an error saying `Value '1' cannot be used with the comparator 'in', it is not a number`. Note that an array sent as a parameter or element duplicated in an array produces the desired result. This issue was picked up by member Jigyasa Chaudhary.
