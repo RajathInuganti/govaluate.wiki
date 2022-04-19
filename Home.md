@@ -65,8 +65,7 @@ Unfortunately, marshaling `structs` that contain pointers to other structs in me
 ```
 #####Challenge 1#####
 
-The `tokens` field above is of type ```[]ExpressionToken```. Each token of type `ExpressionToken` contain a `TokenKind` field and a respective value (which is an `interface{}` that can essentially accept and store any value. The `tokens` field is the result of **parsing and checking the correctness of the expression** (which is the main point of discussion). The `*evaluationStage` field is the root node of the evaluation stage `tree`, which is generated from `[]ExpressionToken` array. This is the first challenge mentioned above. This is due to the fact that `*evaluationStage` is a pointer to the `rootnode` (`struct`) of the decision tree that contains the evaluation stages and not the actual tree (that contains information (object) about each struct, i.e the entire tree structure). Upon marshaling this struct, only pointers to invalid locations are stored. In order to store the entire tree in a way that it is still usable after unmarshaling and is efficient at the same time would require restructuring the entire stage planning and evaluation system. This lack of efficiency would make the whole point of marshalling 
-and unmarshaling useless (as this is done for efficiency purposes as well).
+The `tokens` field above is of type ```[]ExpressionToken```. Each token of type `ExpressionToken` contain a `TokenKind` field and a respective value (which is an `interface{}` that can essentially accept and store any value. The `tokens` field is the result of **parsing and checking the correctness of the expression** (which is the main point of discussion). The `*evaluationStage` field is the root node of the evaluation stage `tree`, which is generated from `[]ExpressionToken` array. This is the first challenge mentioned above. This is due to the fact that `*evaluationStage` is a pointer to the `rootnode` (`struct`) of the decision tree that contains the evaluation stages and not the actual tree (that contains information (object) about each struct, i.e the entire tree structure). Upon marshaling this struct, only pointers to invalid locations are stored. In order to store the entire tree in a way that it is still usable after unmarshaling and is efficient at the same time would require restructuring the entire stage planning and evaluation system. This lack of efficiency and no feasible way to maintain good design, would make the whole point of marshalling and unmarshaling useless (as this is done for efficiency purposes in the first place).
 
 #####Challenge 2#####
 
@@ -74,7 +73,25 @@ The second challenge is that there is no way to reliably convert a function to b
 
 ####Solution
 
-Considering challenge 1, it would be sufficient to store 
+Considering challenge 1, it would be sufficient to marshal the `[]ExpressionToken` into bytes. This would save time when it comes to parsing and syntactical analysis. Upon encountering the same expression or sub-expression, the pre-generated `[]ExpressionToken` can be used by calling the `func NewEvaluableExpressionFromTokens(tokens []ExpressionToken) (*EvaluableExpression, error)` method.
+
+The following struct has been created to address marshaling and unmarshaling:
+
+```go
+  type TokenData struct {
+	Expression string            `json:"name"`
+	Tokens     []ExpressionToken `json:"tokens"`
+  }
+```
+
+Upon converting the bytes back to `TokenData`, the tokens can be referenced by the matching `Expression` name.
+In order to address Challenge 2, the `functions []string` data structure has been introduced into `EvaluableExpression` struct mentioned above. This array is updated with any function names encountered while parsing. Since functions themselves cannot be converted to JSON and then bytes, the values associated with the token will be changed to the names in `string` format and then converted to bytes. Upon unmarshaling, i.e, converting the data back from bytes to `TokenData`, the value of the tokens of `Kind` function can be updated back to an actual function (this function and several other function can be stored in a map in .go files and saved to hard disk as well) based on the name of the function as the functions (`type ExpressionFunction func(arguments ...interface{}) (interface{}, error)`) are stored in a `map` data structure.
+
+Overall, implementing this feature required understanding complicated parsing logic and making design choices in such a way that does not cause the system to break.
+
+####Tests
+
+New [tests](https://github.com/RajathInuganti/govaluate/pull/17/files#diff-2e54cf69bbb4652a37a314289cb24bd2e3ac14f56ef2d1f11a887e52f2033d68R1440) have been introduced and are passing as well. The original tokens and their kinds, with their respective values are compared to the unmarshaled tokens to check for similarity. All tests pass.
 
 
 ## Teamwork log
