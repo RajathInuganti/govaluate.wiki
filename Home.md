@@ -4,7 +4,7 @@ _**NOTE: Please consider that our group consists of only 2 members**_
 
 ## Introduction
 
-This project was found in Github Topics where several open source projects are hosted under various categories. 
+This project was found in Github Topics where several open source projects are hosted under various categories. After browsing and analyzing several projects, we found this project to be the most suitable for new feature implementation.
 
 ### About Govaluate
 
