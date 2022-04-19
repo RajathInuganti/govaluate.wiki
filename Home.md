@@ -70,7 +70,11 @@ and unmarshaling useless (as this is done for efficiency purposes as well).
 
 #####Challenge 2#####
 
-The second challenge is that there is no way to reliably convert a function to bytes. The functions that can be stored stored in a variable cannot be marshaled into bytes that can be stored in a hard drive. Currently every kind (`TokenKind`) of `ExpressionToken` has its own `interface{}` value associated with it. This value is a variable that can store `strings, ints, floats, boolean, functions` etc. Unlike `_Javascript_`
+The second challenge is that there is no way to reliably convert a function to bytes. The functions that can be stored stored in a variable cannot be marshaled into bytes that can be stored in a hard drive. Currently every kind (`TokenKind`) of `ExpressionToken` has its own `interface{}` value associated with it. This value is a variable that can store `strings, ints, floats, boolean, functions` etc. Unlike _Javascript_, Golang does not allow creating a function using a body of type `string` that can be converted to bytes (marshaled) and stored in a DB or hard drive.
+
+####Solution
+
+Considering challenge 1, it would be sufficient to store 
 
 
 ## Teamwork log
