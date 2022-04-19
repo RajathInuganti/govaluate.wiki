@@ -14,11 +14,28 @@ The Govaluate library is meant to cover all the normal C-like expressions so tha
 
 Using the current open issues from the [project](https://github.com/Knetic/govaluate/issues), group members selected individual issues to work on.
 
-#### Support One Element Array
+### Feature work by Jay Chaudhary: Support One Element Array
+
+The only operator with a text name, this operator checks the right-hand side array to see if it contains a value that is equal to the left-side value. Equality is determined by the use of the `==` operator, and this library doesn't check types between the values. Any two values, when cast to `interface{}`, and can still be checked for equality with `==` will act as expected. The following are the requirements for the usage of this operator:
+
+Left side: Any type.
+Right side: array
+Returns: bool
 
 Currently, govaluate does not support evaluation for sentences like `1 in (1)` and gives an error saying `Value '1' cannot be used with the comparator 'in', it is not a number`. Note that an array sent as a parameter or element duplicated in an array produces the desired result. This issue was picked up by member Jigyasa Chaudhary.
 
-The implementation of began with an analysis of whether or not the ____
+The implementation began with an analysis of whether or not the `interface{}` was being used as a parameter properly. Once it was clear that an array passed was being read, several ways to implement the code were attempted, however, a single-element array seemed to break the code.
+
+#### Alternate Hack
+
+A hypothesis is done to create an `interface{}` array that would duplicate the value in the provided array. This method, as seen from tests, provides accurate results. Hence, the member suggests using this hack while the solution is being worked on currently.
+
+The attempted work that was pushed to test the code can be seen on the tree [oneEArray](https://github.com/RajathInuganti/govaluate/tree/oneEArray), and as evident, over the 5 hours of technological access, multiple solutions and hacks were implemented to provide a working result.
+
+Unfortunately, given the constraints, a working solution could not be produced, however, the member wishes to continue working and resolve the issue.
+
+#### Tests
+
 The test case is added to test the specific case, which can be found [here](https://github.com/RajathInuganti/govaluate/blob/oneEArray/evaluation_test.go).
 ```go
 		EvaluationTest{
@@ -28,6 +45,9 @@ The test case is added to test the specific case, which can be found [here](http
 			Expected: true,
 		},
 ```
+
+A working solution should pass all test cases and return true for the given statement.
+
 ### Feature implemented by Rajath Inuganti: Marshal/Unmarshal tokens generated from expression
 
 Parsing expressions to create tokens while also making sure that the tokens generated are syntactically valid is a computationally heavy task. As indicated in the above referenced [issue](https://github.com/RajathInuganti/govaluate/issues/14), the benchmark calculations indicate a heavy workload in this regard when compared to marshaling and unmarshaling of a `struct` to a `bytes array` (or stream of bytes). This issue becomes even more profound, when working with a system that has to generate large amounts of test cases for the data flowing through it or a system that has to solve several mathematical checks or equations based on the changing flow of logic. We want to reuse tokens parsed by expressions or sub-expressions in order to ensure efficiency.
@@ -101,14 +121,12 @@ New [tests](https://github.com/RajathInuganti/govaluate/pull/17/files#diff-2e54c
 
 | Date      | Work Log |
 | :---        |    :----:   |
-| March 15, 2022      | Jay and Rajath initiated a conversation regarding the initial meetings     |
-| March 16, 2022   | Rajath set up a Meeting for Milestone 2: Rajath created an analysis setting up SonarQube and running it for all the shortlisted projects. The two initially decided on Normalizr, but soon moved to Govaluate based on ease of understanding      |
-| March 17, 2022   | Rajath and Jay worked on finding possibles files to refactor, Rajath made the first commit      |
-| March 19, 2022   | Rajath made 2 more refactoring commits to the project      |
-| March 19, 2022   | Jay made first drafts towards the refactoring and set up a meeting for the following day      |
-| March 20, 2022   | Jay and Rajath went over Jay's proposal, accepted one change and decided the other one would be invalid refactoring. Jay made commits to the refactoring and worked on the structure of the Wiki.      |
-| March 20, 2022   | Rajath refactored evaluableexpression_sql.go to use Maps instead of a nested switch and if statements, along with loops. Jay finished the wiki with links, last additions, and formatting.     |
-| March 20, 2022   | The two reviewed and submitted the deliverable.    |
+| April 12, 2022      | Jay and Rajath initiated a conversation regarding the initial meetings     |
+| April 13, 2022   | Rajath set up a Meeting for Milestone 3:  The two looked at a couple of projects to refactor and decided that govaluate would be a strong contendor.      |
+| April 15, 2022   | Jay attempted the first code analysis using online modules. This is the day her laptop stopped working while she was in Vancouver.      |
+| April 16, 2022   | Jay communicated the laptop issues with Rajath and the two decided to move to independent issues so Rajath could work independently     |
+| April 17, 2022   | Rajath worked on the stage planning logic and model. Jay communicated with Professor Jens over MS Teams about the situation since a return to Victoria was required to continue working.      |
+| April 18, 2022   | Jay and Rajath worked on their independent issues and collaborated in the evening. Rajath added his part of the Wiki and Jay worked on the rest of the Wiki. After getting a rental laptop from UVic library at 5pm, Jay worked on the single element array issue.      |
 
 ## References
 
