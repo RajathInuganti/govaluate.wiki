@@ -71,7 +71,7 @@ _**Challenge 2**_
 
 The second challenge is that there is no way to reliably convert a function to bytes. The functions that can be stored stored in a variable cannot be marshaled into bytes that can be stored in a hard drive. Currently every kind (`TokenKind`) of `ExpressionToken` has its own `interface{}` value associated with it. This value is a variable that can store `strings, ints, floats, boolean, functions` etc. Unlike _Javascript_, Golang does not allow creating a function using a body of type `string` that can be converted to bytes (marshaled) and stored in a DB or hard drive.
 
-####Solution
+_**Solution**_
 
 Considering challenge 1, it would be sufficient to marshal the `[]ExpressionToken` into bytes. This would save time when it comes to parsing and syntactical analysis. Upon encountering the same expression or sub-expression, the pre-generated `[]ExpressionToken` can be used by calling the `func NewEvaluableExpressionFromTokens(tokens []ExpressionToken) (*EvaluableExpression, error)` method.
 
