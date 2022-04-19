@@ -29,3 +29,21 @@ The test case is added to test the specific case, which can be found [here](http
 		},
 ```
 
+## Teamwork log
+
+| Date      | Work Log |
+| :---        |    :----:   |
+| March 15, 2022      | Jay and Rajath initiated a conversation regarding the initial meetings     |
+| March 16, 2022   | Rajath set up a Meeting for Milestone 2: Rajath created an analysis setting up SonarQube and running it for all the shortlisted projects. The two initially decided on Normalizr, but soon moved to Govaluate based on ease of understanding      |
+| March 17, 2022   | Rajath and Jay worked on finding possibles files to refactor, Rajath made the first commit      |
+| March 19, 2022   | Rajath made 2 more refactoring commits to the project      |
+| March 19, 2022   | Jay made first drafts towards the refactoring and set up a meeting for the following day      |
+| March 20, 2022   | Jay and Rajath went over Jay's proposal, accepted one change and decided the other one would be invalid refactoring. Jay made commits to the refactoring and worked on the structure of the Wiki.      |
+| March 20, 2022   | Rajath refactored evaluableexpression_sql.go to use Maps instead of a nested switch and if statements, along with loops. Jay finished the wiki with links, last additions, and formatting.     |
+| March 20, 2022   | The two reviewed and submitted the deliverable.    |
+
+## References
+
+1. https://github.com/Knetic/govaluate
+2. https://gobyexample.com/
+3. https://go.dev/play/
