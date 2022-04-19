@@ -63,8 +63,7 @@ Unfortunately, marshaling `structs` that contain pointers to other structs in me
 	inputExpression  string
     }
 ```
-The `tokens` field above is of type ```[]ExpressionToken```
-
+The `tokens` field above is of type ```[]ExpressionToken```. Each token of type `ExpressionToken` contain a `TokenKind` field and a respective value (which is an `interface{}` that can essentially accept and store any value. The `tokens` field is the result of **parsing and checking the correctness of the expression** (which is the main point of discussion). The `*evaluationStage` field is the root node of the evaluation stage `tree`, which is generated from `[]ExpressionToken` array.
 
 ## Teamwork log
 
