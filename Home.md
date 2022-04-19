@@ -61,8 +61,10 @@ Unfortunately, marshaling `structs` that contain pointers to other structs in me
 	evaluationStages *evaluationStage
 	functions        []string
 	inputExpression  string
-        }
+    }
 ```
+The `tokens` field above is of type ```[]ExpressionToken```
+
 
 ## Teamwork log
 
